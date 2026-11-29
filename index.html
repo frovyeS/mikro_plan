@@ -2,22 +2,40 @@
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101827" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Mikro Plan ile mekân ölçülerini belirleyin, mobilyaları yerleştirin ve 2D/3D planınızı tarayıcıda hazırlayın." />
     <title>Mikro Plan | Mekânsal Tasarım</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8.5' fill='%230071e3'/%3E%3Cpath d='M8 9.5h16v13H8z' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M8 15h7v7.5M19 9.5V15h5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./src/style.css" />
+    <script>
+      try {
+        var u = JSON.parse(localStorage.getItem('mikroplan.ui.v2') || '{}'), t = u.theme;
+        if (!t || t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root">
-      <p style="font:16px system-ui;padding:24px;color:#64748b">Mikro Plan yükleniyor…</p>
+      <div class="boot" id="boot">
+        <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8.5" fill="#0071e3"/><path d="M8 9.5h16v13H8z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 15h7v7.5M19 9.5V15h5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <p id="boot-msg">Mikro Plan yükleniyor…</p>
+      </div>
     </div>
+    <noscript>Mikro Plan'ı kullanmak için tarayıcınızda JavaScript etkin olmalıdır.</noscript>
+    <script>
+      setTimeout(function () {
+        var m = document.getElementById('boot-msg');
+        if (m) m.textContent = 'Yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.';
+      }, 12000);
+    </script>
 
-    <!-- React ve JSX dönüştürücü. Derleme veya GitHub Actions gerekmez. -->
+    <!-- React ve JSX dönüştürücü (sabit sürümler). Derleme veya GitHub Actions gerekmez. -->
     <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
     <script type="text/babel" data-presets="react" src="./src/main.jsx"></script>
   </body>
 </html>

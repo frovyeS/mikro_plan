@@ -22,14 +22,21 @@ npm install
 npm run dev
 ```
 
-## MVP özellikleri
-- Parametrik dikdörtgen mekân (cm), alan hesabı
-- Grid/snap seçenekleri, ölçek görünümü
-- Obje kütüphanesi, yerleştirme, sürükleme, rotasyon ve ölçü düzenleme
-- Kapı/pencere sembolleri (planlama gösterimi)
-- Yerel autosave, JSON import/export, SVG plan export
-- Undo/redo, 2D görünüm ve stilize 3D yerleşim önizlemesi
-- Responsive arayüz, açık/koyu tema
+## Özellikler
+- Parametrik dikdörtgen mekân (cm): genişlik, derinlik, duvar kalınlığı, tavan yüksekliği; net alan ve çevre hesabı
+- Duvara tıklayıp tutamaçlarla veya "Mekân çiz" aracıyla boyutlandırma
+- 18 mobilya/obje için üstten görünüm SVG plan sembolleri; kütüphaneden dokunarak ekleme veya sürükle-bırak
+- Obje seçince taşıma, köşelerden boyutlandırma, tutamaçla döndürme (15° adım), duvara mesafe ölçüleri, klavyeyle ince hareket
+- Kapı ve pencere: duvar üzerinde sürükleme, uçlardan genişletme, duvar değiştirme, menteşe ve açılma yönü, denizlik/yükseklik
+- Akıllı yakalama (5 cm adım, duvar kenarları), ızgara, katmanlar, mekân dışı obje uyarısı
+- Kaydırma, imleç noktasında yakınlaştırma, iki parmakla yakınlaştırma; 2D, 3D ve bölünmüş görünüm
+- 3D önizleme bağımlılıksız SVG ile çizilir: döndürme, yakınlaştırma, perspektif/önden/üstten hazır görünümler
+- Geri al / yinele (Ctrl/⌘+Z, Shift+Ctrl/⌘+Z), otomatik yerel kayıt
+- JSON içe/dışa aktarma, SVG vektör ve PNG görsel dışa aktarma
+- Açık/koyu tema (sistem temasını izler), mobilde alt sekmeli panel düzeni
+
+## Klavye kısayolları
+V Seç · M Mekân çiz · H Kaydır · K Kapı ekle · P Pencere ekle · R Döndür · Delete Sil · Ctrl/⌘+D Çoğalt · Oklar ince hareket (Shift ile 10 cm) · 0 Sığdır · Boşluk basılıyken sürükle: kaydır
 
 ## Veri saklama
 
