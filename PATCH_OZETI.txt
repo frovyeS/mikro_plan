@@ -1,9 +1,25 @@
-GUNCELLENEN DOSYALAR (yapi ayni, yalnizca icerik yenilendi):
-- index.html        (acilis ekrani, tema on-yukleme, sabit surumlu Babel, SVG favicon)
-- src/main.jsx      (uygulama bastan yazildi: SVG ikon seti, plan sembolleri, 2D/3D/bolunmus gorunum, mobil duzen)
-- src/style.css     (yeni tasarim sistemi: acik/koyu tema, sistem yazi tipi, yari saydam yuzeyler)
-- README.md         (ozellik listesi ve kisayollar guncellendi)
+MIKRO PLAN - YAMA ÖZETİ
 
-DEGISMEYENLER: package.json, vite.config.js, README_GITHUB_PAGES.txt, YAMA_KURULUM.txt
-Kurulum onceki gibi: dosyalari deponun ana dizinine yukle, Pages > Deploy from a branch > main > / (root).
-Eski kayitli projeler (localStorage "mikroplan") otomatik olarak yeni bicime donusturulur.
+GERİ BİLDİRİMLERE KARŞILIK
+- "18 eşya çok az, arama da yok": 310 eşya, 21 kategori. Arama kutusu eşya, kapı, pencere ve şablonları
+  birlikte bulur; Enter ilk sonucu ekler. Favoriler, son kullanılanlar ve kendi nesnenizi tanımlama var.
+- "Duvar yok": Duvar aracı (W) ile köşe köşe çizilir; sayı yazıp Enter ile tam uzunluk girilir; oda aracı (M)
+  dört duvarı birden çizer. Köşeler bağlı kalır, kapalı alanlar oda olarak bulunup m² hesaplanır.
+- "Şablon seçince çizimim yok oluyor": Artık hiçbir şablon çizimi sessizce silmez. Plan doluysa
+  "Planıma ekle" (imleçte önizleyip yerleştirme) ya da "Ayrı plan olarak aç" sorulur. Önceki plan her zaman
+  yedeklenir ve Projelerim'den geri açılır. Geri al da çalışır.
+- "Kapı ve pencere ne işe yarıyor": 26 tip; kapı imleç tarafına açılır, pencere iç tarafa bakar;
+  duvarda kapı/pencere yerine boşluk açılır; seçilince köşelere olan mesafeler yazılır ve değiştirilir;
+  açılma alanına ya da geçişe eşya girerse plan kontrolü uyarır.
+- "Profesyonel olsun": Yeni tasarım sistemi (açık/koyu tema), özellik paneli, plan kontrolü, 3D görünüm
+  ve gezinti, A4 ölçekli yazdırma (başlık bloklu), PNG/SVG/CSV/JSON dışa aktarma, mobil düzen.
+
+DEĞİŞEN VE YENİ DOSYALAR
+index.html, README.md, YAMA_KURULUM.txt, PATCH_OZETI.txt
+src/main.jsx, src/style.css (yeniden yazıldı)
+src/geometry.js, shapes-home.js, shapes-extra.js, catalog.js, openings.js, model.js, templates.js, mesh3d.js,
+symbols.jsx, plan2d.jsx, scene3d.jsx, export.jsx, kit.jsx, library.jsx, inspector.jsx, dialogs.jsx (yeni)
+
+DEĞİŞMEYEN YAPI
+React 18 ve Babel CDN'den yüklenir; derleme ve GitHub Actions gerekmez.
+Pages > Deploy from a branch > main > / (root).

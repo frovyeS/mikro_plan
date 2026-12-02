@@ -1,47 +1,64 @@
 # Mikro Plan
 
-Tarayıcıda çalışan mekânsal planlama prototipi. React + Vite ile hazırlanmıştır.
+Tarayıcıda çalışan mekân planlayıcı. Duvar çizin, kapı ve pencere yerleştirin, 300'den fazla eşyayla döşeyin, planı 2D ve 3D görün, A4 ölçekli çıktı ya da metraj listesi alın. Kurulum, hesap ya da sunucu gerekmez; veriler yalnızca sizin tarayıcınızda durur.
 
-## GitHub Pages üzerinden yayınlama (terminal kullanmadan)
+## Neler var
 
-Bu depo, GitHub Actions ile siteyi otomatik derleyip GitHub Pages'e yayımlar. Bilgisayarına Node.js kurman veya terminal açman gerekmez.
+- **Duvar çizimi:** Köşe köşe duvar, sürükleyerek dikdörtgen oda, sayı yazıp Enter ile tam uzunlukta duvar. Köşeler birbirine bağlı kalır; kapalı alanlar oda olarak otomatik bulunur ve m² hesaplanır.
+- **310 eşya, 21 kategori:** Oturma, yatak odası, mutfak, beyaz eşya, banyo, ofis, bahçe, kafe, garaj ve daha fazlası. Arama kutusu eşya, kapı, pencere ve şablonları birlikte arar; büyük küçük harf ve Türkçe karakter fark etmez. Favoriler ve son kullanılanlar hazır durur.
+- **Gerçekten işe yarayan kapı ve pencereler:** 26 tip (15 kapı, 11 pencere). İmleç duvarın hangi tarafındaysa kapı o yöne açılır. Seçince köşelere, duvar ortasına ve menteşeye olan mesafeler görünür, yazarak değiştirilir. Açılma alanı eşyaya çarparsa ya da geçişi eşya kapatırsa plan kontrolü uyarır.
+- **Şablonlar çiziminizi silmez:** 16 hazır şablon (oda, daire, ofis, kafe, garaj). Plan boş değilse "Planıma ekle" ile şablon, imleçte önizlenerek istediğiniz yere konur ya da "Ayrı plan olarak aç" ile açılır; önceki planınız Projelerim'e yedeklenir. İstediğiniz parçayı "Şablonlarım"a kaydedebilirsiniz.
+- **2D, 3D ve yan yana görünüm:** Perspektif, üstten ve önden bakış; akıllı duvar kesme; evin içinde gezme (WASD ya da ok tuşları); PNG görüntü alma.
+- **Çıktılar:** Standart ölçekte (1:20 ile 1:2000 arası) tek sayfa A4 yazdırma ya da PDF, PNG, SVG, metraj listesi (CSV) ve proje dosyası (JSON).
+- **Güvenli saklama:** Otomatik kayıt, geri alma, Projelerim ve otomatik yedekler. Eski sürümde kaydedilen planlar yeni sürümde otomatik açılır; eski kayıt silinmez.
+- **Mobil uyumlu:** Dokunmatik araç çubuğu, alttan açılan kütüphane ve özellik panelleri, iki parmakla yakınlaştırma.
 
-1. Bu klasörün **içindeki dosyaları** GitHub deponun ana dizinine yükle. `package.json`, `index.html`, `src/`, `vite.config.js` ve `.github/` aynı seviyede olmalı.
-2. GitHub deposunda **Settings → Pages** bölümünü aç.
-3. **Build and deployment → Source** alanında **GitHub Actions** seç.
-4. Dosyaları kaydet/Commit et. İş akışı, deponun varsayılan dalını kendisi algılar; dal adını elle değiştirmen gerekmez.
-5. GitHub **Actions** sekmesinde “Deploy Mikro Plan to GitHub Pages” iş akışının tamamlanmasını bekle.
-6. İş akışı başarılı olduğunda **Settings → Pages** bölümünde yayın adresin görünür. Varsayılan dala yaptığın sonraki güncellemelerde site otomatik yeniden yayımlanır.
+## GitHub Pages ile yayın
 
-> Önemli: Yalnızca kaynak dosyaları GitHub'a yüklemek siteyi tek başına yayımlamaz. GitHub Actions, Vite projesini `dist/` klasörüne derler ve bu klasörü Pages'e gönderir. `dist/` klasörünü elle oluşturup yüklemek gerekmez.
-...
-## Yerel geliştirme (isteğe bağlı)
+Derleme, npm ya da GitHub Actions gerekmez.
 
-```bash
-npm install
-npm run dev
-```
+1. Bu klasördeki dosyaları (index.html ve src klasörü) deponun ana dizinine yükleyin.
+2. Depoda **Settings → Pages → Build and deployment → Source: Deploy from a branch** seçin.
+3. Branch olarak **main**, klasör olarak **/ (root)** seçip Save'e basın.
+4. Birkaç dakika sonra sayfayı Ctrl+F5 ile yenileyin.
 
-## Özellikler
-- Parametrik dikdörtgen mekân (cm): genişlik, derinlik, duvar kalınlığı, tavan yüksekliği; net alan ve çevre hesabı
-- Duvara tıklayıp tutamaçlarla veya "Mekân çiz" aracıyla boyutlandırma
-- 18 mobilya/obje için üstten görünüm SVG plan sembolleri; kütüphaneden dokunarak ekleme veya sürükle-bırak
-- Obje seçince taşıma, köşelerden boyutlandırma, tutamaçla döndürme (15° adım), duvara mesafe ölçüleri, klavyeyle ince hareket
-- Kapı ve pencere: duvar üzerinde sürükleme, uçlardan genişletme, duvar değiştirme, menteşe ve açılma yönü, denizlik/yükseklik
-- Akıllı yakalama (5 cm adım, duvar kenarları), ızgara, katmanlar, mekân dışı obje uyarısı
-- Kaydırma, imleç noktasında yakınlaştırma, iki parmakla yakınlaştırma; 2D, 3D ve bölünmüş görünüm
-- 3D önizleme bağımlılıksız SVG ile çizilir: döndürme, yakınlaştırma, perspektif/önden/üstten hazır görünümler
-- Geri al / yinele (Ctrl/⌘+Z, Shift+Ctrl/⌘+Z), otomatik yerel kayıt
-- JSON içe/dışa aktarma, SVG vektör ve PNG görsel dışa aktarma
-- Açık/koyu tema (sistem temasını izler), mobilde alt sekmeli panel düzeni
+React ve Babel jsdelivr üzerinden sabit sürümle yüklenir, bu yüzden sayfayı açan kişinin internet bağlantısı olmalıdır. Dosyaları güncellerken index.html içindeki `?v=3` numarasını artırın; tarayıcılar eski dosyayı önbellekten kullanmaz.
 
 ## Klavye kısayolları
-V Seç · M Mekân çiz · H Kaydır · K Kapı ekle · P Pencere ekle · R Döndür · Delete Sil · Ctrl/⌘+D Çoğalt · Oklar ince hareket (Shift ile 10 cm) · 0 Sığdır · Boşluk basılıyken sürükle: kaydır
 
-## Veri saklama
+| Tuş | İş |
+| --- | --- |
+| V, W, M, K, P, O, T, H | Seç, duvar, oda, kapı, pencere, ölçü, yazı, kaydır |
+| / | Aramaya git |
+| Ctrl Z, Ctrl Shift Z | Geri al, yinele |
+| Ctrl C, Ctrl V, Ctrl D | Kopyala, yapıştır, çoğalt |
+| R, F | Döndür, aynala (kapıda menteşe tarafı) |
+| Delete | Sil |
+| 0 | Plana sığdır |
+| Sayı, Enter | Duvarı tam uzunlukta çiz |
+| Shift | Duvarı düz tut, art arda eşya ekle |
+| Alt | Yakalamayı geçici kapat |
+| Boşluk sürükle | Planı kaydır |
 
-Otomatik kayıt tarayıcının `localStorage` alanında, kullanılan cihaz ve tarayıcıda tutulur. Farklı cihazlar arasında otomatik senkronizasyon yapılmaz. Projeyi taşımak için JSON dışa/içe aktarma özelliğini kullan.
+Tamamı uygulamada üst çubuktaki ? düğmesinde.
 
-## Sınırlamalar
+## Dosya yapısı
 
-Bu prototip mimari/CAD veya BIM uygulaması değildir. Duvar çizimi ve kapı/pencere sembolleri, 3D önizleme, alan ve plan exportları temel prototip düzeyindedir. Statik, mevzuat, elektrik, tesisat, erişilebilirlik veya yapı güvenliği doğrulaması yapmaz. SVG export temel plan öğelerini içerir; kapı/pencere sembolleri ve ölçülendirme gibi öğelerin export kapsamı sınırlıdır. Bu teslimde gerçek CAD topolojisi, gelişmiş ölçülendirme, PDF export, çok kat, DXF/IFC ve kapsamlı testler bulunmaz.
+```
+index.html            açılış ekranı, React ve Babel, dosya sırası
+src/geometry.js       çizim matematiği
+src/shapes-*.js       eşya çizimleri (2D ve 3D parçalar)
+src/catalog.js        eşya kataloğu ve arama
+src/openings.js       kapı ve pencere tipleri
+src/model.js          plan modeli, odalar, kontroller, metraj
+src/templates.js      hazır şablonlar
+src/mesh3d.js         3D ağ üretimi
+src/*.jsx             arayüz (2D tuval, 3D sahne, kütüphane, panel, diyaloglar)
+src/style.css         tasarım sistemi (açık ve koyu tema)
+```
+
+Hesap ve katalog dosyaları arayüzden bağımsızdır; Node ile de yüklenip denenebilir.
+
+## Bilmeniz gerekenler
+
+Mikro Plan ön planlama aracıdır. Mimari, statik ya da mevzuat onayı yerine geçmez. Planlar yalnızca bu tarayıcıda saklanır; tarayıcı verilerini temizlerseniz silinir. Önemli planları Dosya menüsünden JSON olarak indirin.

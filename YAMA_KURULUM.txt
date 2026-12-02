@@ -1,19 +1,26 @@
-MIKRO PLAN - GITHUB PAGES YAMASI
+MIKRO PLAN - YAMA KURULUMU
 
-Bu paket, mevcut Mikro Plan deposuna uygulanacak degisiklikleri icerir.
+Bu yama uygulamayı büyük ölçüde yeniler: yeni duvar çizimi, 310 eşya ve arama, gerçek kapı/pencere
+tipleri, şablonu çizimin üstüne ekleme, 3D görünüm, yazdırma ve metraj.
 
-UYGULAMA (terminal yok):
-1. ZIP'i cikart.
-2. ZIP icindeki dosyalari GitHub deponun ANA DIZININE yukle.
-   - index.html ve package.json ayni seviyede olmali.
-   - vite.config.js de ayni seviyeye gelmeli.
-   - .github/workflows/deploy.yml yolu aynen korunmali.
-3. GitHub'da Settings > Pages bolumune gir.
-4. Build and deployment > Source alaninda GitHub Actions sec.
-5. Dosyalari commit et.
-6. Actions sekmesinde "Deploy Mikro Plan to GitHub Pages" isleminin bitmesini kontrol et.
-7. Basarili oldugunda Settings > Pages bolumunde sitenin adresi gorunur.
+KURULUM (terminal gerekmez)
+1. ZIP'i bilgisayarınızda açın.
+2. GitHub'da deponuzun ana sayfasına gidin: Add file > Upload files.
+3. Açtığınız klasörün İÇİNDEKİLERİ sürükleyin: index.html, README.md, YAMA_KURULUM.txt,
+   PATCH_OZETI.txt ve src klasörü. (Klasörün kendisini değil, içindekileri.)
+   Aynı isimli dosyaların üzerine yazılması gerekir; GitHub bunu otomatik yapar.
+4. Commit changes'e basın.
+5. Settings > Pages > Source: "Deploy from a branch", Branch: main, klasör: / (root) olmalı.
+   Daha önce böyle ayarladıysanız dokunmayın.
+6. Birkaç dakika sonra sitenizi açıp Ctrl+F5 yapın.
 
-Not: Bu yama kaynak src dosyalarini degistirmez. Mevcut React/Vite uygulamasi
-GitHub Actions tarafinda otomatik olarak dist/ klasorune derlenip yayinlanir.
-Yayin, deponun varsayilan dalini otomatik algilar.
+ÖNEMLİ
+- src klasöründeki 18 dosyanın hepsinin yüklendiğinden emin olun. Biri eksikse sayfa
+  "Yüklenemedi" mesajında kalır.
+- Depoda .github/workflows klasörü varsa ve içindeki iş akışı Pages'e dağıtım yapıyorsa, Source ayarını
+  "Deploy from a branch" yaptığınızda gereksiz kalır; silebilirsiniz.
+- package.json, vite.config.js ve README_GITHUB_PAGES.txt artık kullanılmıyor. Silmek isteğe bağlıdır,
+  site onlarsız da çalışır.
+- Eski sürümde kaydettiğiniz plan yeni sürümde otomatik açılır. Eski kayıt silinmez.
+- Bir sonraki güncellemede tarayıcıların eski dosyaları kullanmaması için index.html içindeki ?v=3
+  numaralarını artırın.
